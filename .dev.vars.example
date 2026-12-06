@@ -1,0 +1,19 @@
+# Copy to .dev.vars (gitignored) for local development only. Never deploy these.
+# DEV_LOGIN=1 enables the local-only "pick a seeded user" sign-in. It is also refused
+# unless the request host is localhost/127.0.0.1. Never set it in wrangler.jsonc or as a secret.
+DEV_LOGIN=1
+# Any long random string; used to sign the short-lived OAuth state cookie.
+SESSION_SECRET=local-dev-only-change-me-0123456789abcdef
+# Optional locally (only needed to try real Google sign-in on http://localhost:5173):
+# GOOGLE_CLIENT_ID=...apps.googleusercontent.com
+# GOOGLE_CLIENT_SECRET=...
+# Optional locally: sync master data from the Google Sheet (docs/SETUP.md section 9). Without these the sync page
+# offers only the .xlsx upload.
+# Recommended: the sheet's Apps Script web app (section 9.1). URL = the deployment's .../exec URL; SECRET = the same
+# value as the script property SYNC_SECRET (openssl rand -hex 32). Both are secrets. When set they win over the
+# service account below.
+SHEET_WEBAPP_URL=
+SHEET_WEBAPP_SECRET=
+# Alternative: a service account (section 9.2). The JSON goes on one line in single quotes; keep the \n inside private_key.
+# SHEET_ID=...
+# GOOGLE_SERVICE_ACCOUNT_JSON='{"type":"service_account","client_email":"...","private_key":"-----BEGIN PRIVATE KEY-----\n...\n-----END PRIVATE KEY-----\n"}'

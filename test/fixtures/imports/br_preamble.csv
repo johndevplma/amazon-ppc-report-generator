@@ -1,0 +1,6 @@
+Detail Page Sales and Traffic By Child Item
+Report generated for Test Store
+
+(Parent) ASIN,(Child) ASIN,Title,Units Ordered,Ordered Product Sales
+B0TESTP001,B0TEST0001,Test Widget,2,$20.00
+B0TESTP001,B0TEST0002,Test Gadget,1,$5.00

@@ -1,0 +1,5 @@
+﻿(Parent) ASIN,(Child) ASIN,Title,Sessions - Total,Page Views - Total,Featured Offer (Buy Box) Percentage,Units Ordered,Ordered Product Sales,Total Order Items
+B0TEST0001,B0TEST0001,"Test Widget, Large, Blue","1,234","1,593",66.67%,10,"$1,140.00",9
+B0TESTP001,B0TEST0001,"Test Widget, Large, Blue",329,439,100.00%,2,$92.75,2
+B0TESTP001,B0TEST0002,Test Gadget,12,15,0.00%,0,$0.00,0
+B0TEST0003,B0TEST0003,"Test ""Pro"" Kit",5,7,50.00%,"1,001","$12,345.67",3

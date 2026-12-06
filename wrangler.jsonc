@@ -1,0 +1,64 @@
+{
+  // PPC Report Generator — one Worker serves the SPA (static assets) and the Hono API.
+  // Top level = local development. `env.staging` / `env.production` are separate
+  // Workers with their own D1 databases. Bindings and vars are NOT inherited, so each env repeats them.
+  // Secrets (GOOGLE_CLIENT_SECRET, SESSION_SECRET, GOOGLE_SERVICE_ACCOUNT_JSON) come from `.dev.vars` locally and
+  // `wrangler secret put <NAME> --env <env>` when deployed. SHEET_ID = the Google Sheet the master data is synced
+  // from (not secret; REPLACE_WITH_SHEET_ID = not configured, the sync page then offers only the .xlsx upload).
+  // The local database_id stays all-zero: local D1 data in .wrangler/state is keyed by it. See docs/SETUP.md.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ppc-report-generator",
+  "main": "src/worker/index.ts",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "observability": { "enabled": true },
+  "vars": {
+    "APP_ENV": "local",
+    "GOOGLE_CLIENT_ID": "set-in-.dev.vars",
+    "SHEET_ID": "REPLACE_WITH_SHEET_ID"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "ppc-report-generator-local",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "env": {
+    "staging": {
+      "vars": {
+        "APP_ENV": "staging",
+        "GOOGLE_CLIENT_ID": "REPLACE_WITH_GOOGLE_CLIENT_ID",
+        "SHEET_ID": "REPLACE_WITH_SHEET_ID"
+      },
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "ppc-report-generator-staging",
+          "database_id": "REPLACE_WITH_STAGING_D1_ID",
+          "migrations_dir": "migrations"
+        }
+      ]
+    },
+    "production": {
+      "vars": {
+        "APP_ENV": "production",
+        "GOOGLE_CLIENT_ID": "REPLACE_WITH_GOOGLE_CLIENT_ID",
+        "SHEET_ID": "REPLACE_WITH_SHEET_ID"
+      },
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "ppc-report-generator-production",
+          "database_id": "REPLACE_WITH_PRODUCTION_D1_ID",
+          "migrations_dir": "migrations"
+        }
+      ]
+    }
+  }
+}

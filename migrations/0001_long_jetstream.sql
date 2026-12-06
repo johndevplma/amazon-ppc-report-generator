@@ -1,0 +1,1 @@
+ALTER TABLE `reports` ADD `frozen_model` text;
